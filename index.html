@@ -1,0 +1,3223 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GEN-i 匯金生還者 60秒挑戰</title>
+  <meta name="description" content="GEN-i Challenge 2026 外匯及黃金投資小遊戲">
+  <style>
+    :root {
+      --bg: #11110f;
+      --surface: #191816;
+      --surface-2: #22201c;
+      --line: #39342a;
+      --text: #f7f1df;
+      --muted: #bdb39a;
+      --gold: #d7a944;
+      --gold-2: #f2ce68;
+      --red: #c83e35;
+      --green: #2ba879;
+      --teal: #36a4a0;
+      --ink: #090909;
+      --white: #fffaf0;
+      --focus: #f4d77c;
+      --danger: #e0574f;
+      --shadow: 0 18px 52px rgba(0, 0, 0, 0.32);
+    }
+
+    * {
+      box-sizing: border-box;
+      letter-spacing: 0;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        var(--bg);
+      background-size: 28px 28px;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "PingFang HK", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      color: inherit;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .app {
+      width: min(1180px, calc(100% - 32px));
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 18px 0 22px;
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+      min-height: 54px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mark {
+      display: grid;
+      place-items: center;
+      flex: 0 0 46px;
+      width: 46px;
+      height: 46px;
+      border: 1px solid rgba(215, 169, 68, 0.58);
+      background: #211c12;
+      border-radius: 8px;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+    }
+
+    .mark svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    .kicker {
+      margin: 0 0 2px;
+      color: var(--gold-2);
+      font-size: 0.77rem;
+      font-weight: 800;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.58rem;
+      line-height: 1.1;
+      color: var(--white);
+    }
+
+    .official-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(242, 206, 104, 0.62);
+      background: #e2b84f;
+      color: #17120a;
+      text-decoration: none;
+      font-weight: 900;
+      box-shadow: 0 10px 26px rgba(215, 169, 68, 0.22);
+      white-space: nowrap;
+    }
+
+    .official-link svg {
+      width: 17px;
+      height: 17px;
+      flex: 0 0 auto;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .audio-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 42px;
+      padding: 0 12px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 8px;
+      background: #151411;
+      color: var(--white);
+      cursor: pointer;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .audio-toggle svg {
+      width: 17px;
+      height: 17px;
+      flex: 0 0 auto;
+      color: var(--gold-2);
+    }
+
+    .audio-toggle[aria-pressed="false"] {
+      color: var(--muted);
+      background: #11100f;
+    }
+
+    .audio-toggle[aria-pressed="false"] svg {
+      color: #9c927d;
+    }
+
+    .ticker {
+      overflow: hidden;
+      margin: 14px 0 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #151411;
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: ticker 28s linear infinite;
+    }
+
+    .ticker span {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: 0 22px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-right: 1px solid rgba(255, 255, 255, 0.06);
+      white-space: nowrap;
+    }
+
+    .ticker strong {
+      margin-left: 8px;
+      color: var(--text);
+    }
+
+    .prize-strip {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 12px;
+      align-items: center;
+      min-height: 58px;
+      margin: 0 0 16px;
+      padding: 10px 14px;
+      border: 1px solid rgba(242, 206, 104, 0.55);
+      border-radius: 8px;
+      background: #211b11;
+      box-shadow: 0 10px 28px rgba(215, 169, 68, 0.16);
+    }
+
+    .prize-strip svg {
+      width: 28px;
+      height: 28px;
+      color: var(--gold-2);
+    }
+
+    .prize-main {
+      display: block;
+      color: var(--white);
+      font-size: 0.98rem;
+      font-weight: 950;
+      line-height: 1.25;
+    }
+
+    .prize-text {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      line-height: 1.35;
+    }
+
+    @keyframes ticker {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 350px;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .stage,
+    .trade-panel,
+    .result-screen {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(25, 24, 22, 0.96);
+      box-shadow: var(--shadow);
+    }
+
+    .stage {
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .scorebar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-bottom: 1px solid var(--line);
+      background: #151411;
+    }
+
+    .metric {
+      min-height: 78px;
+      padding: 13px 16px;
+      border-right: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .metric:last-child {
+      border-right: 0;
+    }
+
+    .metric-label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .metric-value {
+      display: block;
+      margin-top: 8px;
+      color: var(--white);
+      font-size: 1.24rem;
+      font-weight: 950;
+      line-height: 1;
+      overflow-wrap: anywhere;
+      white-space: nowrap;
+    }
+
+    .metric-value.good {
+      color: #76dfb9;
+    }
+
+    .metric-value.bad {
+      color: #ff8d86;
+    }
+
+    .event-strip {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 16px;
+      align-items: center;
+      min-height: 128px;
+      padding: 18px;
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(215, 169, 68, 0.12), transparent 52%),
+        #1c1a17;
+    }
+
+    .round-token {
+      display: grid;
+      place-items: center;
+      width: 82px;
+      height: 82px;
+      border-radius: 8px;
+      border: 1px solid rgba(215, 169, 68, 0.55);
+      color: var(--gold-2);
+      background: #15120c;
+      font-size: 1.3rem;
+      font-weight: 950;
+    }
+
+    .event-copy {
+      min-width: 0;
+    }
+
+    .event-copy p,
+    .event-copy h2 {
+      margin: 0;
+    }
+
+    .event-type {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 0 9px;
+      border: 1px solid rgba(54, 164, 160, 0.32);
+      border-radius: 8px;
+      background: rgba(54, 164, 160, 0.1);
+      color: var(--teal);
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    .event-copy h2 {
+      margin-top: 7px;
+      font-size: 1.55rem;
+      line-height: 1.15;
+    }
+
+    #eventDetail {
+      max-width: 70ch;
+      margin-top: 9px;
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.55;
+    }
+
+    .chart-wrap {
+      position: relative;
+      min-height: 360px;
+      padding: 18px;
+    }
+
+    .chart-head {
+      position: absolute;
+      z-index: 2;
+      top: 18px;
+      left: 18px;
+      right: 18px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .asset-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 34px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(9, 9, 9, 0.66);
+      color: var(--white);
+      font-weight: 900;
+      backdrop-filter: blur(8px);
+    }
+
+    .asset-name svg {
+      width: 16px;
+      height: 16px;
+      color: var(--gold-2);
+    }
+
+    .timer {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 78px;
+      min-height: 34px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(54, 164, 160, 0.48);
+      background: rgba(9, 9, 9, 0.66);
+      color: var(--white);
+      font-weight: 950;
+      backdrop-filter: blur(8px);
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 316px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      background: #0f100f;
+    }
+
+    .trade-feed {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .feed-item {
+      min-height: 66px;
+      padding: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      background: #151411;
+    }
+
+    .feed-label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .feed-value {
+      display: block;
+      margin-top: 6px;
+      color: var(--white);
+      font-size: 0.94rem;
+      font-weight: 900;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    .trade-panel {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 16px;
+    }
+
+    .panel-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 6px;
+      color: var(--white);
+      font-size: 1.05rem;
+      font-weight: 950;
+    }
+
+    .panel-subtitle {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .panel-title svg {
+      width: 19px;
+      height: 19px;
+      color: var(--gold-2);
+    }
+
+    .asset-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .asset-button {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 10px;
+      align-items: center;
+      min-height: 58px;
+      padding: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      background: #141311;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 160ms ease, transform 160ms ease, background 160ms ease;
+    }
+
+    .asset-button:hover {
+      transform: translateY(-1px);
+      border-color: rgba(215, 169, 68, 0.46);
+    }
+
+    .asset-button.active {
+      border-color: rgba(242, 206, 104, 0.88);
+      background: #241f15;
+    }
+
+    .asset-icon {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #262016;
+      color: var(--gold-2);
+    }
+
+    .asset-icon svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .asset-meta {
+      min-width: 0;
+    }
+
+    .asset-code {
+      display: block;
+      color: var(--white);
+      font-size: 0.95rem;
+      font-weight: 950;
+      overflow-wrap: anywhere;
+    }
+
+    .asset-desc {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 0.75rem;
+      line-height: 1.25;
+    }
+
+    .pulse {
+      display: none;
+      gap: 3px;
+      width: 38px;
+    }
+
+    .pulse i {
+      display: block;
+      height: 4px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .pulse[data-level="1"] i:nth-child(-n+1),
+    .pulse[data-level="2"] i:nth-child(-n+2),
+    .pulse[data-level="3"] i:nth-child(-n+3) {
+      background: var(--teal);
+    }
+
+    .control-block {
+      margin-top: 18px;
+    }
+
+    .control-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 24px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 850;
+    }
+
+    .direction-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .direction-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      background: #141311;
+      cursor: pointer;
+      font-weight: 900;
+    }
+
+    .direction-button svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .direction-button.active.buy {
+      border-color: rgba(43, 168, 121, 0.86);
+      background: rgba(43, 168, 121, 0.18);
+      color: #9df0d0;
+    }
+
+    .direction-button.active.sell {
+      border-color: rgba(200, 62, 53, 0.86);
+      background: rgba(200, 62, 53, 0.18);
+      color: #ffaaa4;
+    }
+
+    .size-row {
+      display: grid;
+      grid-template-columns: 42px 1fr 42px;
+      gap: 10px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .stepper {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      background: #141311;
+      cursor: pointer;
+    }
+
+    .stepper svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--gold);
+    }
+
+    .risk-meter {
+      position: relative;
+      height: 10px;
+      margin-top: 10px;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #0e0d0c;
+    }
+
+    .risk-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 8px;
+      background: linear-gradient(90deg, var(--green), var(--gold), var(--red));
+      transition: width 180ms ease;
+    }
+
+    .primary-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 52px;
+      margin-top: 18px;
+      border: 1px solid rgba(242, 206, 104, 0.72);
+      border-radius: 8px;
+      background: #d7a944;
+      color: #14100a;
+      cursor: pointer;
+      font-weight: 950;
+      box-shadow: 0 14px 30px rgba(215, 169, 68, 0.22);
+    }
+
+    .primary-action svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .primary-action:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+      box-shadow: none;
+    }
+
+    .trade-summary {
+      min-height: 46px;
+      margin-top: 12px;
+      padding: 10px 11px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 8px;
+      background: #141311;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .trade-summary strong {
+      color: var(--gold-2);
+    }
+
+    .micro-board {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 18px;
+    }
+
+    .micro-stat {
+      min-height: 70px;
+      padding: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      background: #141311;
+    }
+
+    .micro-stat span:first-child {
+      display: block;
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .micro-stat span:last-child {
+      display: block;
+      margin-top: 7px;
+      color: var(--white);
+      font-size: 1.02rem;
+      font-weight: 950;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+
+    .result-screen {
+      display: none;
+      margin-top: 16px;
+      padding: 22px;
+      background:
+        linear-gradient(135deg, rgba(215, 169, 68, 0.14), transparent 44%),
+        #171613;
+    }
+
+    .result-screen.show {
+      display: block;
+    }
+
+    .result-layout {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .rank-label {
+      margin: 0;
+      color: var(--teal);
+      font-size: 0.82rem;
+      font-weight: 950;
+    }
+
+    .rank-title {
+      margin: 6px 0 0;
+      color: var(--white);
+      font-size: 2rem;
+      line-height: 1.08;
+    }
+
+    .rank-copy {
+      max-width: 70ch;
+      margin: 10px 0 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .total-pnl-card {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+      width: min(620px, 100%);
+      min-height: 92px;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      background: #141311;
+    }
+
+    .total-pnl-card.profit {
+      border-color: rgba(43, 168, 121, 0.7);
+      background:
+        linear-gradient(135deg, rgba(43, 168, 121, 0.16), transparent 48%),
+        #121814;
+    }
+
+    .total-pnl-card.loss {
+      border-color: rgba(200, 62, 53, 0.72);
+      background:
+        linear-gradient(135deg, rgba(200, 62, 53, 0.16), transparent 48%),
+        #1a1211;
+    }
+
+    .total-pnl-label,
+    .total-pnl-copy {
+      display: block;
+    }
+
+    .total-pnl-label {
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 900;
+    }
+
+    .total-pnl-copy {
+      margin-top: 7px;
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 950;
+      line-height: 1.35;
+    }
+
+    .total-pnl-money {
+      color: var(--white);
+      font-size: clamp(2rem, 5vw, 3.35rem);
+      font-weight: 950;
+      line-height: 1;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .total-pnl-card.profit .total-pnl-money {
+      color: #9df0d0;
+      text-shadow: 0 0 28px rgba(43, 168, 121, 0.34);
+    }
+
+    .total-pnl-card.loss .total-pnl-money {
+      color: #ffaaa4;
+      text-shadow: 0 0 28px rgba(200, 62, 53, 0.34);
+    }
+
+    .prize-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 100%;
+      min-height: 40px;
+      margin: 13px 0 0;
+      padding: 8px 11px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      background: #141311;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 850;
+      line-height: 1.35;
+    }
+
+    .prize-status strong {
+      color: var(--gold-2);
+    }
+
+    .prize-status.unlocked {
+      border-color: rgba(242, 206, 104, 0.72);
+      background: #2b210f;
+      color: var(--white);
+    }
+
+    .result-debrief {
+      max-width: 68ch;
+      margin: 12px 0 0;
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      background: #141311;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+
+    .claim-panel {
+      display: none;
+      max-width: 720px;
+      margin-top: 14px;
+      padding: 14px;
+      border: 1px solid rgba(242, 206, 104, 0.62);
+      border-radius: 8px;
+      background: #211b11;
+    }
+
+    .claim-panel.show {
+      display: block;
+    }
+
+    .claim-title {
+      margin: 0;
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 950;
+    }
+
+    .claim-copy {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .proof-item {
+      min-height: 58px;
+      padding: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      background: #141311;
+    }
+
+    .proof-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .proof-item strong {
+      display: block;
+      margin-top: 6px;
+      color: var(--gold-2);
+      font-size: 0.94rem;
+      font-weight: 950;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+
+    .claim-fields {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .claim-field label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 850;
+    }
+
+    .claim-field input {
+      width: 100%;
+      min-height: 40px;
+      padding: 0 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      background: #0f0e0d;
+      color: var(--white);
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .claim-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .claim-note {
+      margin: 10px 0 0;
+      color: #9c927d;
+      font-size: 0.74rem;
+      line-height: 1.45;
+    }
+
+    .round-progress {
+      width: min(360px, 100%);
+      height: 8px;
+      margin-top: 12px;
+      overflow: hidden;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .round-progress span {
+      display: block;
+      width: 14%;
+      height: 100%;
+      border-radius: 8px;
+      background: linear-gradient(90deg, var(--teal), var(--gold-2));
+      transition: width 220ms ease;
+    }
+
+    .medal.unlocked {
+      border-color: rgba(242, 206, 104, 1);
+      background: #33250c;
+      color: #fff2a5;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .secondary-action,
+    .result-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 0 13px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: #141311;
+      color: var(--white);
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 900;
+    }
+
+    .result-link {
+      border-color: rgba(242, 206, 104, 0.72);
+      background: #d7a944;
+      color: #14100a;
+    }
+
+    .secondary-action svg,
+    .result-link svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .medal {
+      display: grid;
+      place-items: center;
+      width: 154px;
+      height: 154px;
+      border-radius: 50%;
+      border: 2px solid rgba(242, 206, 104, 0.82);
+      background: #221b0e;
+      color: var(--gold-2);
+      font-size: 2.7rem;
+      font-weight: 950;
+      box-shadow: inset 0 0 0 9px rgba(215, 169, 68, 0.1), 0 18px 44px rgba(0, 0, 0, 0.28);
+    }
+
+    .notice {
+      margin: 13px 0 0;
+      color: #9c927d;
+      font-size: 0.78rem;
+      line-height: 1.5;
+    }
+
+    .register-nudge {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 18;
+      display: none;
+      grid-template-columns: 1fr auto auto;
+      gap: 10px;
+      align-items: center;
+      width: min(430px, calc(100vw - 32px));
+      padding: 12px;
+      border: 1px solid rgba(242, 206, 104, 0.58);
+      border-radius: 8px;
+      background: #201b12;
+      box-shadow: var(--shadow);
+    }
+
+    .register-nudge.show {
+      display: grid;
+    }
+
+    .nudge-text {
+      margin: 0;
+    }
+
+    .nudge-text strong,
+    .nudge-text span {
+      display: block;
+    }
+
+    .nudge-text strong {
+      color: var(--white);
+      font-size: 0.9rem;
+      font-weight: 950;
+    }
+
+    .nudge-text span {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 0.76rem;
+      line-height: 1.35;
+    }
+
+    .nudge-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 0 13px;
+      border-radius: 8px;
+      background: #d7a944;
+      color: #14100a;
+      text-decoration: none;
+      font-weight: 950;
+      white-space: nowrap;
+    }
+
+    .nudge-close {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      background: #141311;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .nudge-close svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .register-dialog {
+      position: fixed;
+      inset: 0;
+      z-index: 28;
+      display: none;
+      place-items: center;
+      padding: 18px;
+      background: rgba(10, 10, 9, 0.72);
+    }
+
+    .register-dialog.show {
+      display: grid;
+    }
+
+    .register-card {
+      width: min(520px, 100%);
+      padding: 20px;
+      border: 1px solid rgba(242, 206, 104, 0.66);
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, rgba(215, 169, 68, 0.16), transparent 48%),
+        #181612;
+      box-shadow: var(--shadow);
+    }
+
+    .register-card h2 {
+      margin: 6px 0 0;
+      color: var(--white);
+      font-size: 1.55rem;
+      line-height: 1.1;
+    }
+
+    .register-card .rank-label {
+      margin: 0;
+      color: var(--teal);
+    }
+
+    .register-card p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .register-dialog-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .register-disclaimer {
+      font-size: 0.76rem;
+    }
+
+    .pnl-burst {
+      position: fixed;
+      inset: 0;
+      z-index: 24;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.92);
+    }
+
+    .pnl-burst.show {
+      animation: pnl-pop 1380ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .pnl-card {
+      width: min(560px, calc(100vw - 36px));
+      padding: 24px 22px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.08), transparent 45%),
+        rgba(17, 16, 14, 0.96);
+      text-align: center;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.46);
+    }
+
+    .pnl-label,
+    .pnl-detail {
+      display: block;
+      font-weight: 950;
+    }
+
+    .pnl-label {
+      color: var(--white);
+      font-size: 1.05rem;
+    }
+
+    .pnl-money {
+      display: block;
+      margin-top: 7px;
+      font-size: clamp(2.8rem, 8vw, 5.6rem);
+      font-weight: 950;
+      line-height: 1;
+    }
+
+    .pnl-detail {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.35;
+    }
+
+    .pnl-burst.profit .pnl-card {
+      border-color: rgba(43, 168, 121, 0.72);
+      background:
+        linear-gradient(135deg, rgba(43, 168, 121, 0.22), transparent 48%),
+        rgba(17, 22, 18, 0.96);
+    }
+
+    .pnl-burst.profit .pnl-money {
+      color: #9df0d0;
+      text-shadow: 0 0 34px rgba(43, 168, 121, 0.46);
+    }
+
+    .pnl-burst.loss .pnl-card {
+      border-color: rgba(200, 62, 53, 0.76);
+      background:
+        linear-gradient(135deg, rgba(200, 62, 53, 0.22), transparent 48%),
+        rgba(24, 17, 16, 0.96);
+    }
+
+    .pnl-burst.loss .pnl-money {
+      color: #ffaaa4;
+      text-shadow: 0 0 34px rgba(200, 62, 53, 0.48);
+    }
+
+    @keyframes pnl-pop {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.86);
+      }
+      15%,
+      72% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-20px) scale(1.04);
+      }
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      z-index: 20;
+      display: none;
+      transform: translateX(-50%);
+      min-height: 40px;
+      padding: 10px 14px;
+      border: 1px solid rgba(242, 206, 104, 0.52);
+      border-radius: 8px;
+      background: #201c14;
+      color: var(--white);
+      box-shadow: var(--shadow);
+      font-weight: 850;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 980px) {
+      .game-grid,
+      .result-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .trade-panel {
+        min-height: auto;
+      }
+
+      .micro-board {
+        margin-top: 0;
+      }
+
+      .medal {
+        width: 124px;
+        height: 124px;
+        font-size: 2.2rem;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .app {
+        width: min(100% - 20px, 1180px);
+        padding-top: 10px;
+      }
+
+      .topbar {
+        grid-template-columns: 1fr;
+      }
+
+      .official-link {
+        width: 100%;
+      }
+
+      .top-actions {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 8px;
+      }
+
+      .audio-toggle {
+        min-width: 94px;
+        padding: 0 10px;
+      }
+
+      .ticker {
+        display: none;
+      }
+
+      .prize-strip {
+        min-height: 0;
+        margin: 10px 0;
+        padding: 8px 10px;
+      }
+
+      .prize-strip svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      .prize-main {
+        font-size: 0.86rem;
+      }
+
+      .prize-text {
+        display: none;
+      }
+
+      h1 {
+        font-size: 1.24rem;
+      }
+
+      .stage {
+        display: contents;
+      }
+
+      .scorebar {
+        order: 1;
+        grid-template-columns: 1.45fr 1fr 0.75fr 0.95fr;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+
+      .metric {
+        min-height: 58px;
+        padding: 8px 6px;
+        border-bottom: 0;
+      }
+
+      .metric-label {
+        font-size: 0.65rem;
+      }
+
+      .metric-value {
+        margin-top: 6px;
+        font-size: 0.82rem;
+      }
+
+      .event-strip {
+        order: 2;
+        grid-template-columns: 1fr;
+        gap: 8px;
+        min-height: 0;
+        margin-top: 10px;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+
+      .round-token {
+        width: 100%;
+        height: 32px;
+      }
+
+      .event-copy h2 {
+        margin-top: 5px;
+        font-size: 1rem;
+      }
+
+      #eventDetail {
+        font-size: 0.84rem;
+        line-height: 1.4;
+      }
+
+      .trade-panel {
+        order: 3;
+        margin-top: 10px;
+        padding: 12px;
+      }
+
+      .panel-title {
+        display: flex;
+        margin-bottom: 8px;
+        font-size: 0.95rem;
+      }
+
+      .panel-subtitle {
+        display: none;
+      }
+
+      .asset-list {
+        gap: 8px;
+      }
+
+      .asset-button {
+        min-height: 48px;
+        padding: 8px;
+      }
+
+      .asset-icon {
+        width: 30px;
+        height: 30px;
+      }
+
+      .asset-code {
+        font-size: 0.84rem;
+      }
+
+      .asset-desc {
+        display: none;
+      }
+
+      .control-block {
+        margin-top: 10px;
+      }
+
+      .direction-button {
+        min-height: 38px;
+      }
+
+      .size-row {
+        margin-top: 8px;
+      }
+
+      .stepper {
+        width: 38px;
+        height: 38px;
+      }
+
+      .primary-action {
+        min-height: 42px;
+        margin-top: 6px;
+      }
+
+      .micro-board {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+        padding-top: 10px;
+      }
+
+      .micro-stat {
+        min-height: 52px;
+        padding: 7px 5px;
+      }
+
+      .micro-stat span:first-child {
+        font-size: 0.62rem;
+      }
+
+      .micro-stat span:last-child {
+        margin-top: 5px;
+        font-size: 0.75rem;
+      }
+
+      .chart-wrap {
+        order: 4;
+        min-height: 310px;
+        margin-top: 10px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(25, 24, 22, 0.96);
+      }
+
+      .chart-head {
+        top: 12px;
+        left: 12px;
+        right: 12px;
+      }
+
+      canvas {
+        height: 280px;
+      }
+
+      .trade-feed {
+        grid-template-columns: 1fr;
+      }
+
+      .rank-title {
+        font-size: 1.56rem;
+      }
+
+      .total-pnl-card {
+        grid-template-columns: 1fr;
+        gap: 9px;
+        min-height: 0;
+        padding: 12px;
+      }
+
+      .total-pnl-money {
+        text-align: left;
+      }
+
+      .claim-panel {
+        padding: 12px;
+      }
+
+      .proof-grid,
+      .claim-fields {
+        grid-template-columns: 1fr;
+      }
+
+      .register-nudge {
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        grid-template-columns: 1fr auto auto;
+        width: auto;
+      }
+
+      .nudge-link {
+        min-width: 72px;
+      }
+
+      .register-card {
+        padding: 16px;
+      }
+
+      .register-card h2 {
+        font-size: 1.28rem;
+      }
+
+      .pnl-card {
+        padding: 20px 14px;
+      }
+
+      .pnl-label {
+        font-size: 0.92rem;
+      }
+
+      .pnl-money {
+        font-size: clamp(2.4rem, 14vw, 4rem);
+      }
+
+      .pnl-detail {
+        font-size: 0.86rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <path d="M15 43h34l5 9H10l5-9Z" fill="currentColor" opacity=".95"/>
+            <path d="M22 27h27l5 10H17l5-10Z" fill="currentColor" opacity=".7"/>
+            <path d="M29 12h20l5 10H24l5-10Z" fill="currentColor" opacity=".45"/>
+          </svg>
+        </div>
+        <div>
+          <p class="kicker">GEN-i CHALLENGE 2026</p>
+          <h1>匯金生還者 60秒挑戰</h1>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="audio-toggle" id="audioToggle" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z"/>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+            <path d="M18 6a8 8 0 0 1 0 12"/>
+          </svg>
+          <span id="audioLabel">開音樂</span>
+        </button>
+        <a class="official-link" href="https://www.edigest.hk/Gen-i-challenge-2026/?locale=zh-Hant-HK&utm_source=geni_fx_gold_game&utm_medium=interactive_game&utm_campaign=gen_i_challenge_2026&utm_content=top_nav_cta" target="_blank" rel="noopener" data-register-link data-register-content="top_nav_cta">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7"/>
+            <path d="M8 7h9v9"/>
+          </svg>
+          立即報名
+        </a>
+      </div>
+    </header>
+
+    <div class="ticker" aria-label="market ticker">
+      <div class="ticker-track">
+        <span>目標 <strong>炒出實力</strong></span>
+        <span>人氣 <strong>紅出影響力</strong></span>
+        <span>XAU/USD <strong id="tickerGold" data-ticker="gold">+0.00%</strong></span>
+        <span>EUR/USD <strong id="tickerEur" data-ticker="eur">+0.00%</strong></span>
+        <span>USD/JPY <strong id="tickerJpy" data-ticker="jpy">+0.00%</strong></span>
+        <span>GBP/USD <strong id="tickerGbp" data-ticker="gbp">+0.00%</strong></span>
+        <span>目標 <strong>炒出實力</strong></span>
+        <span>人氣 <strong>紅出影響力</strong></span>
+        <span>XAU/USD <strong data-ticker="gold">+0.00%</strong></span>
+        <span>EUR/USD <strong data-ticker="eur">+0.00%</strong></span>
+        <span>USD/JPY <strong data-ticker="jpy">+0.00%</strong></span>
+        <span>GBP/USD <strong data-ticker="gbp">+0.00%</strong></span>
+      </div>
+    </div>
+
+    <section class="prize-strip" aria-label="滿分獎賞">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 21h8"/>
+        <path d="M12 17v4"/>
+        <path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/>
+        <path d="M5 7H3a3 3 0 0 0 3 3h1"/>
+        <path d="M19 7h2a3 3 0 0 1-3 3h-1"/>
+      </svg>
+      <div>
+        <span class="prize-main">滿分 100 分玩家可獲 3 個月免費訂閱《經濟一週》</span>
+        <span class="prize-text">挑戰市場判斷、倉位控制同生還率，獎品資格及領取安排以主辦方公布為準。</span>
+      </div>
+    </section>
+
+    <section class="game-grid" aria-label="GEN-i trading mini game">
+      <div class="stage">
+        <div class="scorebar">
+          <div class="metric">
+            <span class="metric-label">資金</span>
+            <span class="metric-value" id="equity">HK$100,000</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">影響力</span>
+            <span class="metric-value" id="influence">12</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">連勝</span>
+            <span class="metric-value" id="streak">0</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">生還率</span>
+            <span class="metric-value" id="survival">100%</span>
+          </div>
+        </div>
+
+        <div class="event-strip">
+          <div class="round-token" id="roundToken">1/7</div>
+          <div class="event-copy">
+            <p class="event-type" id="eventType">目前發生情景 · 市場快訊</p>
+            <h2 id="headline">美國通脹數據高於預期</h2>
+            <p id="eventDetail">美元轉強，黃金震盪回落，市場重估減息路徑。</p>
+            <div class="round-progress" aria-hidden="true"><span id="roundProgressFill"></span></div>
+          </div>
+        </div>
+
+        <div class="chart-wrap">
+          <div class="chart-head">
+            <div class="asset-name">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 17h18"/>
+                <path d="M7 17 10 7h4l3 10"/>
+                <path d="M9 12h6"/>
+              </svg>
+              <span id="activeAssetName">XAU/USD</span>
+            </div>
+            <div class="timer" id="timer">60s</div>
+          </div>
+          <canvas id="chartCanvas" width="920" height="360" aria-label="simulated market chart"></canvas>
+          <div class="trade-feed">
+            <div class="feed-item">
+              <span class="feed-label">上一手</span>
+              <span class="feed-value" id="lastTrade">等待入市</span>
+            </div>
+            <div class="feed-item">
+              <span class="feed-label">本輪波幅</span>
+              <span class="feed-value" id="volatility">中</span>
+            </div>
+            <div class="feed-item">
+              <span class="feed-label">市場人氣</span>
+              <span class="feed-value" id="crowdMood">觀望</span>
+            </div>
+            <div class="feed-item">
+              <span class="feed-label">市場答案</span>
+              <span class="feed-value" id="marketAnswer">等收市</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="trade-panel">
+        <h2 class="panel-title">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19V5"/>
+            <path d="M4 19h16"/>
+            <path d="m7 15 4-4 3 3 5-7"/>
+          </svg>
+          你會如何部署
+        </h2>
+        <p class="panel-subtitle">根據左邊情景，選資產、方向和倉位。</p>
+
+        <div class="asset-list" id="assetList"></div>
+
+        <div class="control-block">
+          <div class="control-label">
+            <span>方向</span>
+            <span id="directionHint">看升</span>
+          </div>
+          <div class="direction-toggle">
+            <button class="direction-button buy active" type="button" data-direction="buy" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 15 6-6 6 6"/>
+              </svg>
+              看升 Buy
+            </button>
+            <button class="direction-button sell" type="button" data-direction="sell" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+              看跌 Sell
+            </button>
+          </div>
+        </div>
+
+        <div class="control-block">
+          <div class="control-label">
+            <span>倉位</span>
+            <span id="sizeText">標準</span>
+          </div>
+          <div class="size-row">
+            <button class="stepper" type="button" id="sizeDown" aria-label="降低倉位">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                <path d="M5 12h14"/>
+              </svg>
+            </button>
+            <input id="sizeRange" type="range" min="1" max="3" step="1" value="2" aria-label="倉位">
+            <button class="stepper" type="button" id="sizeUp" aria-label="提高倉位">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                <path d="M12 5v14"/>
+                <path d="M5 12h14"/>
+              </svg>
+            </button>
+          </div>
+          <div class="risk-meter" aria-hidden="true"><div class="risk-fill" id="riskFill"></div></div>
+        </div>
+
+        <button class="primary-action" id="tradeButton" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"/>
+            <path d="m13 6 6 6-6 6"/>
+          </svg>
+          <span id="tradeButtonText">確認入市</span>
+        </button>
+
+        <div class="trade-summary" id="tradeSummary">目前部署：XAU/USD 看升 / 標準倉位</div>
+
+        <div class="micro-board">
+          <div class="micro-stat">
+            <span>最好一手</span>
+            <span id="bestTrade">HK$0</span>
+          </div>
+          <div class="micro-stat">
+            <span>最大回撤</span>
+            <span id="drawdown">0%</span>
+          </div>
+          <div class="micro-stat">
+            <span>KOL火花</span>
+            <span id="spark">冷靜開局</span>
+          </div>
+          <div class="micro-stat">
+            <span>交易局數</span>
+            <span id="roundsDone">0/7</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="result-screen" id="resultScreen" aria-live="polite">
+      <div class="result-layout">
+        <div>
+          <p class="rank-label">你的生還者稱號</p>
+          <h2 class="rank-title" id="rankTitle">市場造浪者</h2>
+          <p class="rank-copy" id="rankCopy">你能夠在波動中保持節奏，交易成績同表達力都有上升空間。</p>
+          <p class="result-debrief" id="resultDebrief">7 局交易完成後，這裡會顯示你的命中率、回撤和衝分提示。</p>
+          <div class="total-pnl-card" id="totalPnlCard">
+            <span>
+              <span class="total-pnl-label">總盈虧</span>
+              <span class="total-pnl-copy" id="totalPnlCopy">完成 7 手後會顯示整體表現。</span>
+            </span>
+            <strong class="total-pnl-money" id="totalPnlMoney">+HK$0</strong>
+          </div>
+          <p class="prize-status" id="prizeStatus">滿分 100 分可解鎖 3 個月免費訂閱《經濟一週》。</p>
+          <section class="claim-panel" id="claimPanel" aria-label="100分領獎登記">
+            <h3 class="claim-title">100 分領獎登記</h3>
+            <p class="claim-copy">請截圖保存此結果，並留下聯絡資料。按下方按鈕可複製或下載領獎資料，方便交給主辦方核對。</p>
+            <div class="proof-grid">
+              <div class="proof-item">
+                <span>證明編號</span>
+                <strong id="proofCode">待生成</strong>
+              </div>
+              <div class="proof-item">
+                <span>完成時間</span>
+                <strong id="claimTime">待生成</strong>
+              </div>
+              <div class="proof-item">
+                <span>成績摘要</span>
+                <strong id="claimScore">100分</strong>
+              </div>
+            </div>
+            <div class="claim-fields">
+              <div class="claim-field">
+                <label for="claimName">姓名 / 暱稱</label>
+                <input id="claimName" type="text" autocomplete="name" placeholder="例如 Chan Tai Man">
+              </div>
+              <div class="claim-field">
+                <label for="claimContact">電郵 / 電話</label>
+                <input id="claimContact" type="text" autocomplete="email" placeholder="方便主辦方聯絡">
+              </div>
+              <div class="claim-field">
+                <label for="claimSocial">IG / 社交帳號</label>
+                <input id="claimSocial" type="text" autocomplete="off" placeholder="選填">
+              </div>
+            </div>
+            <div class="claim-actions">
+              <button class="secondary-action" type="button" id="copyClaim">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                複製領獎資料
+              </button>
+              <button class="secondary-action" type="button" id="downloadClaim">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <path d="M7 10l5 5 5-5"/>
+                  <path d="M12 15V3"/>
+                </svg>
+                下載證明
+              </button>
+            </div>
+            <p class="claim-note">此頁暫時不會自動上傳個人資料；正式活動可把此表單接駁至後台或 Google Form。獎品資格仍以主辦方最終核實為準，所有爭議以主辦決定為準。</p>
+          </section>
+          <div class="result-actions">
+            <a class="result-link" href="https://www.edigest.hk/Gen-i-challenge-2026/?locale=zh-Hant-HK&utm_source=geni_fx_gold_game&utm_medium=interactive_game&utm_campaign=gen_i_challenge_2026&utm_content=result_cta" target="_blank" rel="noopener" data-register-link data-register-content="result_cta">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17 17 7"/>
+                <path d="M8 7h9v9"/>
+              </svg>
+              立即報名正式比賽
+            </a>
+            <button class="secondary-action" type="button" id="copyResult">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              複製成績
+            </button>
+            <button class="secondary-action" type="button" id="restart">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 1 0 3-6.7"/>
+                <path d="M3 3v6h6"/>
+              </svg>
+              <span id="restartText">再玩一次</span>
+            </button>
+          </div>
+          <p class="notice">此小遊戲只屬模擬互動內容，不構成任何投資建議。獎品資格、名額、領取方式、訂閱條款及活動詳情以主辦方最終公布為準，所有爭議以主辦決定為準。</p>
+        </div>
+        <div class="medal" id="medalScore">88</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="pnl-burst" id="pnlBurst" aria-live="polite">
+    <div class="pnl-card">
+      <span class="pnl-label" id="pnlBurstLabel">今手盈利</span>
+      <strong class="pnl-money" id="pnlBurstMoney">+HK$0</strong>
+      <span class="pnl-detail" id="pnlBurstDetail">XAU/USD Buy · 方向命中</span>
+    </div>
+  </div>
+
+  <aside class="register-nudge" id="registerNudge" aria-label="報名提示">
+    <p class="nudge-text">
+      <strong>準備參加正式比賽？</strong>
+      <span>小挑戰只是熱身，下一步報名 GEN-i Challenge 2026。</span>
+    </p>
+    <a class="nudge-link" href="https://www.edigest.hk/Gen-i-challenge-2026/?locale=zh-Hant-HK&utm_source=geni_fx_gold_game&utm_medium=interactive_game&utm_campaign=gen_i_challenge_2026&utm_content=floating_nudge" target="_blank" rel="noopener" data-register-link data-register-content="floating_nudge">報名</a>
+    <button class="nudge-close" id="dismissNudge" type="button" aria-label="關閉報名提示">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <path d="M18 6 6 18"/>
+        <path d="m6 6 12 12"/>
+      </svg>
+    </button>
+  </aside>
+
+  <section class="register-dialog" id="registerDialog" role="dialog" aria-modal="true" aria-label="報名正式比賽">
+    <div class="register-card">
+      <p class="rank-label">下一步</p>
+      <h2 id="registerDialogTitle">睇完成績，下一步報名正式比賽</h2>
+      <p id="registerDialogCopy">你已完成 60 秒投資熱身，亦看到自己的總盈虧。正式 GEN-i Challenge 2026 才是真正展示外匯及黃金投資判斷的舞台。</p>
+      <div class="register-dialog-actions">
+        <a class="result-link" href="https://www.edigest.hk/Gen-i-challenge-2026/?locale=zh-Hant-HK&utm_source=geni_fx_gold_game&utm_medium=interactive_game&utm_campaign=gen_i_challenge_2026&utm_content=result_modal_cta" target="_blank" rel="noopener" data-register-link data-register-content="result_modal_cta">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7"/>
+            <path d="M8 7h9v9"/>
+          </svg>
+          開啟報名頁
+        </a>
+        <button class="secondary-action" type="button" id="closeRegisterPrompt">稍後再玩</button>
+      </div>
+      <p class="register-disclaimer">活動詳情、資格及所有爭議以主辦決定為準。</p>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">已複製成績</div>
+
+  <script>
+    const officialBaseUrl = "https://www.edigest.hk/Gen-i-challenge-2026/";
+    const officialUrl = trackedOfficialUrl("share_copy");
+
+    const assets = [
+      { code: "XAU/USD", key: "gold", desc: "黃金 / 美元", level: 3, icon: "gold" },
+      { code: "EUR/USD", key: "eur", desc: "歐元 / 美元", level: 2, icon: "fx" },
+      { code: "USD/JPY", key: "jpy", desc: "美元 / 日圓", level: 2, icon: "yen" },
+      { code: "GBP/USD", key: "gbp", desc: "英鎊 / 美元", level: 3, icon: "pound" }
+    ];
+
+    const eventPool = [
+      {
+        type: "美國數據",
+        headline: "美國通脹數據高於預期",
+        detail: "美元轉強，黃金震盪回落，市場重估減息路徑。",
+        mood: "美元追捧",
+        volatility: "中高",
+        impacts: { gold: -1.2, eur: -0.8, jpy: 0.9, gbp: -0.6 }
+      },
+      {
+        type: "避險情緒",
+        headline: "地緣風險升溫，資金尋找防守位",
+        detail: "黃金及日圓需求上升，高息貨幣承壓。",
+        mood: "避險升溫",
+        volatility: "高",
+        impacts: { gold: 1.45, eur: -0.35, jpy: -0.9, gbp: -0.5 }
+      },
+      {
+        type: "央行訊號",
+        headline: "歐洲央行暗示減息步伐放慢",
+        detail: "歐元短線受支持，美元指數回吐部分升幅。",
+        mood: "歐元吸睛",
+        volatility: "中",
+        impacts: { gold: 0.25, eur: 1.05, jpy: -0.35, gbp: 0.45 }
+      },
+      {
+        type: "亞洲早市",
+        headline: "日本官員再度提及匯率過度波動",
+        detail: "市場戒備干預風險，美元兌日圓急速轉弱。",
+        mood: "日圓反撲",
+        volatility: "高",
+        impacts: { gold: 0.45, eur: 0.2, jpy: -1.35, gbp: 0.12 }
+      },
+      {
+        type: "英國焦點",
+        headline: "英國零售數據優於市場預期",
+        detail: "英鎊獲短線買盤支持，風險胃納回暖。",
+        mood: "英鎊發力",
+        volatility: "中",
+        impacts: { gold: -0.18, eur: 0.15, jpy: 0.22, gbp: 1.18 }
+      },
+      {
+        type: "商品市場",
+        headline: "美債息回落，黃金突破即市阻力",
+        detail: "低息預期令貴金屬重拾動力，美元偏軟。",
+        mood: "黃金追風",
+        volatility: "中高",
+        impacts: { gold: 1.32, eur: 0.55, jpy: -0.28, gbp: 0.38 }
+      },
+      {
+        type: "收市前線",
+        headline: "收市前倉位調整，資金流向突然轉急",
+        detail: "投資者在高波幅中重整部署，主要資產短線拉鋸，方向要看誰先失去承接。",
+        mood: "收市拉鋸",
+        volatility: "高",
+        impacts: { gold: -0.92, eur: -0.62, jpy: 0.68, gbp: -0.72 }
+      },
+      {
+        type: "就業數據",
+        headline: "美國新增職位大幅放緩",
+        detail: "市場重新押注減息，美元承壓，黃金與高息貨幣短線獲支持。",
+        mood: "減息交易",
+        volatility: "中高",
+        impacts: { gold: 1.18, eur: 0.82, jpy: -0.55, gbp: 0.72 }
+      },
+      {
+        type: "央行突發",
+        headline: "聯儲官員發表偏鷹言論",
+        detail: "利率維持高位的預期升溫，美元買盤回流，貴金屬承壓。",
+        mood: "美元回流",
+        volatility: "中高",
+        impacts: { gold: -1.08, eur: -0.72, jpy: 0.62, gbp: -0.58 }
+      },
+      {
+        type: "能源價格",
+        headline: "油價急升推高通脹憂慮",
+        detail: "通脹壓力令市場削減減息預期，美元短線偏強，黃金走勢反覆。",
+        mood: "通脹再起",
+        volatility: "中",
+        impacts: { gold: -0.72, eur: -0.58, jpy: 0.46, gbp: -0.38 }
+      },
+      {
+        type: "歐洲數據",
+        headline: "歐元區 PMI 意外反彈",
+        detail: "歐洲增長憂慮降溫，歐元買盤增加，美元相對回軟。",
+        mood: "歐元回暖",
+        volatility: "中",
+        impacts: { gold: 0.22, eur: 1.14, jpy: -0.42, gbp: 0.36 }
+      },
+      {
+        type: "英倫銀行",
+        headline: "英倫銀行暗示未急於減息",
+        detail: "利率差預期支持英鎊，市場風險胃納同步改善。",
+        mood: "英鎊追捧",
+        volatility: "中高",
+        impacts: { gold: -0.22, eur: 0.2, jpy: 0.18, gbp: 1.24 }
+      },
+      {
+        type: "亞洲風險",
+        headline: "亞洲股市急跌觸發避險買盤",
+        detail: "資金流向黃金與日圓，風險貨幣承受回吐壓力。",
+        mood: "避險主導",
+        volatility: "高",
+        impacts: { gold: 1.28, eur: -0.44, jpy: -1.08, gbp: -0.62 }
+      },
+      {
+        type: "美債市場",
+        headline: "十年期美債息突破近期高位",
+        detail: "收益率上升提升美元吸引力，黃金短線承受壓力。",
+        mood: "債息抽升",
+        volatility: "中高",
+        impacts: { gold: -1.16, eur: -0.7, jpy: 0.82, gbp: -0.52 }
+      },
+      {
+        type: "美元指數",
+        headline: "美元指數跌穿短線支持",
+        detail: "美元全線回吐，非美貨幣回升，黃金重新吸引買盤。",
+        mood: "美元轉弱",
+        volatility: "中",
+        impacts: { gold: 0.98, eur: 0.9, jpy: -0.7, gbp: 0.78 }
+      },
+      {
+        type: "突發聲明",
+        headline: "央行聲明措辭較市場預期溫和",
+        detail: "利率預期下調，美元偏軟，黃金與歐元短線走高。",
+        mood: "鴿派解讀",
+        volatility: "中高",
+        impacts: { gold: 1.22, eur: 0.86, jpy: -0.52, gbp: 0.56 }
+      },
+      {
+        type: "零售銷售",
+        headline: "美國消費數據意外強勁",
+        detail: "經濟韌性支持美元，市場對減息時點重新定價。",
+        mood: "美元受托",
+        volatility: "中",
+        impacts: { gold: -0.96, eur: -0.66, jpy: 0.74, gbp: -0.5 }
+      },
+      {
+        type: "技術突破",
+        headline: "黃金升穿關鍵阻力後買盤追入",
+        detail: "動能交易者加速入場，美元未能阻止貴金屬上試高位。",
+        mood: "黃金破位",
+        volatility: "高",
+        impacts: { gold: 1.52, eur: 0.18, jpy: -0.24, gbp: 0.22 }
+      },
+      {
+        type: "技術回落",
+        headline: "黃金未能守住突破位",
+        detail: "短線買盤退場，資金轉向美元與日圓尋找防守。",
+        mood: "破位失敗",
+        volatility: "高",
+        impacts: { gold: -1.38, eur: -0.48, jpy: -0.62, gbp: -0.36 }
+      },
+      {
+        type: "日本政策",
+        headline: "日本工資數據推升加息討論",
+        detail: "市場重新評估日本利率前景，日圓獲得買盤支持。",
+        mood: "日圓轉強",
+        volatility: "中高",
+        impacts: { gold: 0.28, eur: -0.12, jpy: -1.22, gbp: -0.08 }
+      },
+      {
+        type: "歐洲政治",
+        headline: "歐洲政治不確定性升溫",
+        detail: "歐元承壓，避險情緒推動美元與黃金短線走強。",
+        mood: "歐元受壓",
+        volatility: "中高",
+        impacts: { gold: 0.86, eur: -1.12, jpy: -0.34, gbp: -0.5 }
+      },
+      {
+        type: "英國通脹",
+        headline: "英國核心通脹降幅少於預期",
+        detail: "市場降低減息押注，英鎊短線受支持，但波幅明顯擴大。",
+        mood: "英鎊轉強",
+        volatility: "高",
+        impacts: { gold: -0.16, eur: 0.08, jpy: 0.22, gbp: 1.34 }
+      },
+      {
+        type: "市場情緒",
+        headline: "科技股反彈帶動風險胃納回升",
+        detail: "避險需求降溫，資金流向高 beta 貨幣，黃金短線回吐。",
+        mood: "風險偏好",
+        volatility: "中",
+        impacts: { gold: -0.84, eur: 0.46, jpy: 0.72, gbp: 0.88 }
+      },
+      {
+        type: "流動性時段",
+        headline: "歐美交接時段成交突然放大",
+        detail: "短線資金快速換倉，美元、黃金與英鎊同步出現假突破。",
+        mood: "假突破多",
+        volatility: "高",
+        impacts: { gold: -0.76, eur: 0.38, jpy: 0.64, gbp: -1.02 }
+      },
+      {
+        type: "避險降溫",
+        headline: "緊張局勢有降溫跡象",
+        detail: "避險倉位開始平倉，黃金和日圓回吐，英鎊與歐元喘定。",
+        mood: "風險回補",
+        volatility: "中",
+        impacts: { gold: -1.02, eur: 0.52, jpy: 0.86, gbp: 0.74 }
+      },
+      {
+        type: "突發拍賣",
+        headline: "美債拍賣需求疲弱",
+        detail: "債息上行帶動美元走強，黃金受到較大拋壓。",
+        mood: "債息推升",
+        volatility: "高",
+        impacts: { gold: -1.3, eur: -0.76, jpy: 0.92, gbp: -0.48 }
+      }
+    ];
+
+    let events = [];
+
+    function pickRoundEvents(count = 7) {
+      const pool = eventPool.slice();
+      for (let index = pool.length - 1; index > 0; index -= 1) {
+        const swapIndex = Math.floor(Math.random() * (index + 1));
+        [pool[index], pool[swapIndex]] = [pool[swapIndex], pool[index]];
+      }
+      return pool.slice(0, count);
+    }
+
+    const els = {
+      assetList: document.getElementById("assetList"),
+      equity: document.getElementById("equity"),
+      influence: document.getElementById("influence"),
+      streak: document.getElementById("streak"),
+      survival: document.getElementById("survival"),
+      roundToken: document.getElementById("roundToken"),
+      eventType: document.getElementById("eventType"),
+      headline: document.getElementById("headline"),
+      eventDetail: document.getElementById("eventDetail"),
+      roundProgressFill: document.getElementById("roundProgressFill"),
+      activeAssetName: document.getElementById("activeAssetName"),
+      timer: document.getElementById("timer"),
+      lastTrade: document.getElementById("lastTrade"),
+      volatility: document.getElementById("volatility"),
+      crowdMood: document.getElementById("crowdMood"),
+      marketAnswer: document.getElementById("marketAnswer"),
+      sizeRange: document.getElementById("sizeRange"),
+      sizeText: document.getElementById("sizeText"),
+      riskFill: document.getElementById("riskFill"),
+      tradeButton: document.getElementById("tradeButton"),
+      tradeButtonText: document.getElementById("tradeButtonText"),
+      tradeSummary: document.getElementById("tradeSummary"),
+      bestTrade: document.getElementById("bestTrade"),
+      drawdown: document.getElementById("drawdown"),
+      spark: document.getElementById("spark"),
+      roundsDone: document.getElementById("roundsDone"),
+      resultScreen: document.getElementById("resultScreen"),
+      rankTitle: document.getElementById("rankTitle"),
+      rankCopy: document.getElementById("rankCopy"),
+      resultDebrief: document.getElementById("resultDebrief"),
+      totalPnlCard: document.getElementById("totalPnlCard"),
+      totalPnlMoney: document.getElementById("totalPnlMoney"),
+      totalPnlCopy: document.getElementById("totalPnlCopy"),
+      prizeStatus: document.getElementById("prizeStatus"),
+      claimPanel: document.getElementById("claimPanel"),
+      proofCode: document.getElementById("proofCode"),
+      claimTime: document.getElementById("claimTime"),
+      claimScore: document.getElementById("claimScore"),
+      claimName: document.getElementById("claimName"),
+      claimContact: document.getElementById("claimContact"),
+      claimSocial: document.getElementById("claimSocial"),
+      copyClaim: document.getElementById("copyClaim"),
+      downloadClaim: document.getElementById("downloadClaim"),
+      medalScore: document.getElementById("medalScore"),
+      copyResult: document.getElementById("copyResult"),
+      restart: document.getElementById("restart"),
+      restartText: document.getElementById("restartText"),
+      directionHint: document.getElementById("directionHint"),
+      tickerGold: document.getElementById("tickerGold"),
+      tickerEur: document.getElementById("tickerEur"),
+      tickerJpy: document.getElementById("tickerJpy"),
+      tickerGbp: document.getElementById("tickerGbp"),
+      toast: document.getElementById("toast"),
+      pnlBurst: document.getElementById("pnlBurst"),
+      pnlBurstLabel: document.getElementById("pnlBurstLabel"),
+      pnlBurstMoney: document.getElementById("pnlBurstMoney"),
+      pnlBurstDetail: document.getElementById("pnlBurstDetail"),
+      audioToggle: document.getElementById("audioToggle"),
+      audioLabel: document.getElementById("audioLabel"),
+      registerNudge: document.getElementById("registerNudge"),
+      dismissNudge: document.getElementById("dismissNudge"),
+      registerDialog: document.getElementById("registerDialog"),
+      registerDialogTitle: document.getElementById("registerDialogTitle"),
+      registerDialogCopy: document.getElementById("registerDialogCopy"),
+      closeRegisterPrompt: document.getElementById("closeRegisterPrompt")
+    };
+
+    const canvas = document.getElementById("chartCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let state;
+    let timerId = null;
+    let chartFrame = 0;
+    let chartRaf = null;
+    let pnlTimer = null;
+    let registerPromptTimer = null;
+    let registerNudgeTimer = null;
+    const audioState = {
+      enabled: true,
+      unlocked: false,
+      ctx: null,
+      master: null,
+      fxGain: null,
+      musicGain: null,
+      musicTimer: null,
+      musicStep: 0
+    };
+
+    function iconSvg(kind) {
+      const common = 'viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
+      const icons = {
+        gold: `<svg ${common}><path d="M4 17h16l2 4H2l2-4Z"/><path d="M8 10h11l2 4H6l2-4Z"/><path d="M11 3h8l2 4H9l2-4Z"/></svg>`,
+        fx: `<svg ${common}><path d="M4 7h12"/><path d="m12 3 4 4-4 4"/><path d="M20 17H8"/><path d="m12 13-4 4 4 4"/></svg>`,
+        yen: `<svg ${common}><path d="m6 4 6 8 6-8"/><path d="M12 12v8"/><path d="M8 12h8"/><path d="M8 16h8"/></svg>`,
+        pound: `<svg ${common}><path d="M18 19H7c2-2 3-4 3-7V8a4 4 0 0 1 8 0"/><path d="M6 12h9"/></svg>`
+      };
+      return icons[kind] || icons.fx;
+    }
+
+    function money(value) {
+      return `HK$${Math.round(value).toLocaleString("zh-HK")}`;
+    }
+
+    function signedMoney(value) {
+      const sign = value >= 0 ? "+" : "-";
+      return `${sign}HK$${Math.abs(Math.round(value)).toLocaleString("zh-HK")}`;
+    }
+
+    function trackedOfficialUrl(content = "game_cta") {
+      const url = new URL(officialBaseUrl);
+      url.searchParams.set("locale", "zh-Hant-HK");
+      url.searchParams.set("utm_source", "geni_fx_gold_game");
+      url.searchParams.set("utm_medium", "interactive_game");
+      url.searchParams.set("utm_campaign", "gen_i_challenge_2026");
+      url.searchParams.set("utm_content", content);
+      return url.toString();
+    }
+
+    function trackRegisterClick(content) {
+      const payload = {
+        event: "geni_game_register_click",
+        cta_location: content,
+        game_round: state ? state.round : 0,
+        game_score: state && state.ended ? finalScore() : null,
+        total_pnl: state ? Math.round(state.equity - 100000) : null
+      };
+
+      if (Array.isArray(window.dataLayer)) {
+        window.dataLayer.push(payload);
+      }
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "geni_game_register_click", {
+          cta_location: payload.cta_location,
+          game_round: payload.game_round,
+          game_score: payload.game_score,
+          total_pnl: payload.total_pnl
+        });
+      }
+    }
+
+    function percent(value) {
+      const sign = value >= 0 ? "+" : "";
+      return `${sign}${value.toFixed(2)}%`;
+    }
+
+    function updateAudioButton() {
+      const active = audioState.enabled && audioState.unlocked;
+      els.audioToggle.setAttribute("aria-pressed", active ? "true" : "false");
+      els.audioLabel.textContent = active ? "音樂 開" : audioState.unlocked ? "音樂 關" : "開音樂";
+    }
+
+    function ensureAudio() {
+      if (!audioState.enabled) return null;
+      const AudioCtor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtor) return null;
+
+      if (!audioState.ctx) {
+        audioState.ctx = new AudioCtor();
+        audioState.master = audioState.ctx.createGain();
+        audioState.fxGain = audioState.ctx.createGain();
+        audioState.musicGain = audioState.ctx.createGain();
+        audioState.master.gain.value = 0.86;
+        audioState.fxGain.gain.value = 0.62;
+        audioState.musicGain.gain.value = 0.46;
+        audioState.fxGain.connect(audioState.master);
+        audioState.musicGain.connect(audioState.master);
+        audioState.master.connect(audioState.ctx.destination);
+      }
+
+      if (audioState.ctx.state === "suspended") {
+        const resumeAudio = audioState.ctx.resume();
+        if (resumeAudio && typeof resumeAudio.then === "function") {
+          resumeAudio.then(() => startAmbientMusic()).catch(() => {
+            showToast("請再按一次開音樂");
+          });
+        }
+      }
+      audioState.unlocked = true;
+      updateAudioButton();
+      startAmbientMusic();
+      return audioState.ctx;
+    }
+
+    function scheduleTone(frequency, duration = 0.08, type = "sine", volume = 0.16, delay = 0, channel = "fx") {
+      if (!audioState.ctx || !audioState.master) return;
+      const oscillator = audioState.ctx.createOscillator();
+      const gain = audioState.ctx.createGain();
+      const destination = channel === "music" && audioState.musicGain ? audioState.musicGain : audioState.fxGain || audioState.master;
+      const startAt = audioState.ctx.currentTime + delay;
+      const endAt = startAt + duration;
+
+      oscillator.type = type;
+      oscillator.frequency.value = frequency;
+      gain.gain.setValueAtTime(0.0001, startAt);
+      gain.gain.exponentialRampToValueAtTime(volume, startAt + 0.014);
+      gain.gain.exponentialRampToValueAtTime(0.0001, endAt);
+      oscillator.connect(gain);
+      gain.connect(destination);
+      oscillator.start(startAt);
+      oscillator.stop(endAt + 0.03);
+    }
+
+    function playTone(frequency, duration = 0.08, type = "sine", volume = 0.16, delay = 0, channel = "fx") {
+      if (!ensureAudio()) return;
+      scheduleTone(frequency, duration, type, volume, delay, channel);
+    }
+
+    function playUiSound() {
+      playTone(620, 0.055, "triangle", 0.12);
+    }
+
+    function playTradeSound(correct, pnl) {
+      if (correct) {
+        playTone(620, 0.08, "triangle", 0.2);
+        playTone(880, 0.12, "sine", 0.18, 0.08);
+        if (pnl > 3500) playTone(1174.66, 0.16, "sine", 0.14, 0.2);
+      } else {
+        playTone(260, 0.13, "sawtooth", 0.16);
+        playTone(174.61, 0.18, "triangle", 0.12, 0.1);
+      }
+    }
+
+    function playResultSound(score) {
+      if (score === 100) {
+        playTone(523.25, 0.09, "sine", 0.14);
+        playTone(659.25, 0.11, "sine", 0.14, 0.1);
+        playTone(987.77, 0.16, "sine", 0.12, 0.22);
+        return;
+      }
+      playTone(score >= 70 ? 493.88 : 329.63, 0.12, "triangle", 0.12);
+    }
+
+    function startAmbientMusic() {
+      if (!audioState.enabled || audioState.musicTimer || !audioState.ctx || !audioState.master) return;
+      const bassLine = [98, 98, 130.81, 146.83, 123.47, 110, 130.81, 146.83];
+      const leadLine = [392, 0, 440, 0, 493.88, 523.25, 493.88, 0];
+      const chords = [
+        [196, 246.94, 293.66],
+        [220, 261.63, 329.63],
+        [174.61, 220, 261.63],
+        [196, 246.94, 329.63]
+      ];
+      const playAmbientBeat = () => {
+        if (!audioState.enabled || !audioState.ctx || !audioState.master) return;
+        const step = audioState.musicStep % bassLine.length;
+        const bass = bassLine[step];
+        const lead = leadLine[step];
+        const chord = chords[Math.floor(step / 2) % chords.length];
+        audioState.musicStep += 1;
+
+        scheduleTone(bass, 0.18, "sawtooth", 0.16, 0, "music");
+        scheduleTone(bass * 2, 0.12, "triangle", 0.08, 0.05, "music");
+        if (lead) scheduleTone(lead, 0.34, "triangle", 0.12, 0.1, "music");
+        if (step % 4 === 0) {
+          chord.forEach((note, index) => scheduleTone(note * 2, 0.9, "sine", 0.055, index * 0.035, "music"));
+        }
+      };
+
+      audioState.musicTimer = window.setInterval(playAmbientBeat, 720);
+      playAmbientBeat();
+      window.setTimeout(playAmbientBeat, 360);
+    }
+
+    function stopAmbientMusic() {
+      if (audioState.musicTimer) {
+        window.clearInterval(audioState.musicTimer);
+        audioState.musicTimer = null;
+      }
+    }
+
+    function toggleAudio() {
+      if (!audioState.unlocked) {
+        audioState.enabled = true;
+        if (ensureAudio()) {
+          playTone(659.25, 0.1, "triangle", 0.18);
+          playTone(987.77, 0.14, "sine", 0.14, 0.12);
+          showToast("音樂已開啟");
+        } else {
+          updateAudioButton();
+          showToast("此瀏覽器未支援音效");
+        }
+        return;
+      }
+
+      audioState.enabled = !audioState.enabled;
+      if (audioState.enabled) {
+        updateAudioButton();
+        playUiSound();
+        showToast("音樂已開啟");
+        return;
+      }
+
+      stopAmbientMusic();
+      if (audioState.ctx && audioState.ctx.state === "running") {
+        audioState.ctx.suspend();
+      }
+      updateAudioButton();
+      showToast("音樂已關閉");
+    }
+
+    function newState() {
+      return {
+        equity: 100000,
+        peak: 100000,
+        influence: 12,
+        survival: 100,
+        streak: 0,
+        bestTrade: 0,
+        maxDrawdown: 0,
+        round: 0,
+        selectedAsset: "gold",
+        direction: "buy",
+        size: 2,
+        history: [],
+        timeLeft: 60,
+        started: false,
+        ended: false,
+        registerNudgeDismissed: false,
+        claim: null,
+        lastReturns: { gold: 0, eur: 0, jpy: 0, gbp: 0 }
+      };
+    }
+
+    function init() {
+      state = newState();
+      events = pickRoundEvents(7);
+      clearInterval(timerId);
+      if (chartRaf) {
+        cancelAnimationFrame(chartRaf);
+        chartRaf = null;
+      }
+      window.clearTimeout(pnlTimer);
+      window.clearTimeout(registerPromptTimer);
+      window.clearTimeout(registerNudgeTimer);
+      ["show", "profit", "loss"].forEach((name) => els.pnlBurst.classList.remove(name));
+      els.resultScreen.classList.remove("show");
+      els.prizeStatus.classList.remove("unlocked");
+      ["profit", "loss"].forEach((name) => els.totalPnlCard.classList.remove(name));
+      els.totalPnlMoney.textContent = "+HK$0";
+      els.totalPnlCopy.textContent = "完成 7 手後會顯示整體表現。";
+      els.claimPanel.classList.remove("show");
+      els.medalScore.classList.remove("unlocked");
+      els.proofCode.textContent = "待生成";
+      els.claimTime.textContent = "待生成";
+      els.claimScore.textContent = "100分";
+      els.tradeButton.disabled = false;
+      els.tradeButtonText.textContent = "確認入市";
+      els.marketAnswer.textContent = "等收市";
+      els.marketAnswer.style.color = "";
+      els.lastTrade.textContent = "等待入市";
+      els.lastTrade.style.color = "";
+      updateAudioButton();
+      hideRegisterNudge();
+      hideRegisterPrompt();
+      renderAssets();
+      bindStaticControls();
+      updateEvent();
+      updateControls();
+      updateStats();
+      drawChart();
+    }
+
+    function renderAssets() {
+      els.assetList.innerHTML = "";
+      for (const asset of assets) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "asset-button";
+        button.dataset.asset = asset.key;
+        button.setAttribute("aria-pressed", asset.key === state.selectedAsset ? "true" : "false");
+        button.innerHTML = `
+          <span class="asset-icon">${iconSvg(asset.icon)}</span>
+          <span class="asset-meta">
+            <span class="asset-code">${asset.code}</span>
+            <span class="asset-desc">${asset.desc}</span>
+          </span>
+          <span class="pulse" data-level="${asset.level}" aria-label="波幅 ${asset.level}">
+            <i></i><i></i><i></i>
+          </span>
+        `;
+        button.addEventListener("click", () => {
+          playUiSound();
+          state.selectedAsset = asset.key;
+          renderAssets();
+          updateControls();
+          drawChart();
+        });
+        els.assetList.appendChild(button);
+      }
+    }
+
+    function bindStaticControls() {
+      document.querySelectorAll(".direction-button").forEach((button) => {
+        button.onclick = () => {
+          playUiSound();
+          state.direction = button.dataset.direction;
+          updateControls();
+          drawChart();
+        };
+      });
+
+      els.sizeRange.oninput = () => {
+        state.size = Number(els.sizeRange.value);
+        updateControls();
+      };
+
+      document.getElementById("sizeDown").onclick = () => {
+        playUiSound();
+        state.size = Math.max(1, state.size - 1);
+        els.sizeRange.value = state.size;
+        updateControls();
+      };
+
+      document.getElementById("sizeUp").onclick = () => {
+        playUiSound();
+        state.size = Math.min(3, state.size + 1);
+        els.sizeRange.value = state.size;
+        updateControls();
+      };
+
+      els.tradeButton.onclick = executeTrade;
+      els.restart.onclick = () => {
+        playUiSound();
+        init();
+      };
+      els.copyResult.onclick = copyResult;
+      els.copyClaim.onclick = copyClaimDetails;
+      els.downloadClaim.onclick = downloadClaimDetails;
+      els.audioToggle.onclick = toggleAudio;
+      document.querySelectorAll("[data-register-link]").forEach((link) => {
+        const content = link.dataset.registerContent || "game_cta";
+        link.href = trackedOfficialUrl(content);
+        link.onclick = () => {
+          trackRegisterClick(content);
+          playUiSound();
+        };
+      });
+      els.dismissNudge.onclick = () => {
+        playUiSound();
+        hideRegisterNudge(true);
+      };
+      els.closeRegisterPrompt.onclick = () => {
+        playUiSound();
+        hideRegisterPrompt();
+      };
+    }
+
+    function updateControls() {
+      const asset = assets.find((item) => item.key === state.selectedAsset);
+      els.activeAssetName.textContent = asset.code;
+      els.sizeRange.value = state.size;
+      els.sizeText.textContent = ["輕倉", "標準", "進取"][state.size - 1];
+      els.riskFill.style.width = `${state.size * 33}%`;
+      els.directionHint.textContent = state.direction === "buy" ? "看升" : "看跌";
+      updateTradeSummary();
+
+      document.querySelectorAll(".asset-button").forEach((button) => {
+        const active = button.dataset.asset === state.selectedAsset;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+
+      document.querySelectorAll(".direction-button").forEach((button) => {
+        const active = button.dataset.direction === state.direction;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+    }
+
+    function directionLabel(direction) {
+      return direction === "buy" ? "看升 Buy" : "看跌 Sell";
+    }
+
+    function updateTradeSummary() {
+      const asset = assets.find((item) => item.key === state.selectedAsset);
+      const sizeText = ["輕倉", "標準", "進取"][state.size - 1];
+      els.tradeSummary.innerHTML = `<strong>目前部署：</strong>${asset.code} ${directionLabel(state.direction)} / ${sizeText}倉位`;
+    }
+
+    function updateMarketAnswer(asset, rawMove, correct, pnl) {
+      const moveText = rawMove >= 0 ? "實際偏升" : "實際偏跌";
+      const verdict = correct ? "方向命中" : "方向相反";
+      els.marketAnswer.textContent = `${asset.code} ${moveText}，${verdict}`;
+      els.marketAnswer.style.color = correct ? "#9df0d0" : "#ffaaa4";
+      els.tradeSummary.innerHTML = `<strong>上一手${correct ? "命中" : "失手"}：</strong>${asset.code} ${moveText}，${directionLabel(state.direction)}，${signedMoney(pnl)}`;
+    }
+
+    function showPnlBurst(pnl, asset, correct) {
+      const profit = pnl >= 0;
+      window.clearTimeout(pnlTimer);
+      ["show", "profit", "loss"].forEach((name) => els.pnlBurst.classList.remove(name));
+      els.pnlBurstLabel.textContent = profit ? "今手盈利" : "今手虧損";
+      els.pnlBurstMoney.textContent = signedMoney(pnl);
+      els.pnlBurstDetail.textContent = `${asset.code} ${state.direction === "buy" ? "Buy" : "Sell"} · ${correct ? "方向命中" : "方向相反"}`;
+
+      void els.pnlBurst.offsetWidth;
+      els.pnlBurst.classList.add(profit ? "profit" : "loss");
+      els.pnlBurst.classList.add("show");
+      pnlTimer = window.setTimeout(() => {
+        els.pnlBurst.classList.remove("show");
+      }, 1380);
+    }
+
+    function updateEvent() {
+      const event = events[state.round] || events[events.length - 1];
+      els.roundToken.textContent = `${Math.min(state.round + 1, events.length)}/${events.length}`;
+      els.roundProgressFill.style.width = `${((state.round + 1) / events.length) * 100}%`;
+      els.eventType.textContent = `目前發生情景 · ${event.type}`;
+      els.headline.textContent = event.headline;
+      els.eventDetail.textContent = event.detail;
+      els.volatility.textContent = event.volatility;
+      els.crowdMood.textContent = event.mood;
+      chartFrame = 0;
+      drawChart();
+    }
+
+    function executeTrade() {
+      if (state.ended) return;
+      ensureAudio();
+      if (!state.started) startTimer();
+
+      const event = events[state.round];
+      const selected = assets.find((asset) => asset.key === state.selectedAsset);
+      const directionFactor = state.direction === "buy" ? 1 : -1;
+      const noise = seededNoise(state.round, state.selectedAsset, state.direction) * 0.38;
+      const rawMove = event.impacts[state.selectedAsset] + noise;
+      const returnRate = rawMove * directionFactor;
+      const exposure = state.size * 0.0165;
+      const pnl = state.equity * exposure * returnRate;
+      const correct = returnRate > 0;
+
+      state.equity += pnl;
+      state.peak = Math.max(state.peak, state.equity);
+      state.streak = correct ? state.streak + 1 : 0;
+      state.bestTrade = Math.max(state.bestTrade, pnl);
+      state.maxDrawdown = Math.max(state.maxDrawdown, (state.peak - state.equity) / state.peak);
+      state.survival = Math.max(0, Math.min(100, 100 - state.maxDrawdown * 150));
+      state.influence = Math.max(0, state.influence + influenceChange(pnl, returnRate, state.size, correct));
+      state.lastReturns = calculateRoundReturns(event);
+      state.history.unshift({
+        asset: selected.code,
+        direction: state.direction,
+        pnl,
+        returnRate
+      });
+
+      els.lastTrade.textContent = `${selected.code} ${state.direction === "buy" ? "Buy" : "Sell"} ${signedMoney(pnl)}`;
+      els.lastTrade.style.color = pnl >= 0 ? "#9df0d0" : "#ffaaa4";
+      updateMarketAnswer(selected, rawMove, correct, pnl);
+      showPnlBurst(pnl, selected, correct);
+      showToast(`${pnl >= 0 ? "判斷成功" : "市場反手"}：${signedMoney(pnl)}`);
+      playTradeSound(correct, pnl);
+
+      updateTicker();
+      state.round += 1;
+      if (state.round >= events.length) {
+        finishGame();
+        return;
+      }
+      updateEvent();
+      updateStats();
+    }
+
+    function seededNoise(round, asset, direction) {
+      const seedString = `${round}-${asset}-${direction}`;
+      let seed = 0;
+      for (let i = 0; i < seedString.length; i++) {
+        seed = (seed * 31 + seedString.charCodeAt(i)) % 9973;
+      }
+      return (Math.sin(seed) + Math.cos(seed * 1.7)) / 2;
+    }
+
+    function calculateRoundReturns(event) {
+      return Object.fromEntries(Object.keys(event.impacts).map((key) => [key, event.impacts[key] + seededNoise(state.round, key, "ticker") * 0.18]));
+    }
+
+    function influenceChange(pnl, returnRate, size, correct) {
+      if (correct) {
+        return Math.round(5 + Math.abs(returnRate) * 2 + size + state.streak);
+      }
+      if (pnl < -4500) return -7;
+      return -3;
+    }
+
+    function updateStats() {
+      els.equity.textContent = money(state.equity);
+      els.equity.classList.toggle("good", state.equity >= 100000);
+      els.equity.classList.toggle("bad", state.equity < 95000);
+      els.influence.textContent = Math.round(state.influence).toString();
+      els.streak.textContent = state.streak.toString();
+      els.survival.textContent = `${Math.round(state.survival)}%`;
+      els.survival.classList.toggle("bad", state.survival < 75);
+      els.bestTrade.textContent = money(state.bestTrade);
+      els.drawdown.textContent = `${Math.round(state.maxDrawdown * 100)}%`;
+      els.roundsDone.textContent = `${Math.min(state.round, events.length)}/${events.length}`;
+      els.spark.textContent = sparkText();
+    }
+
+    function sparkText() {
+      if (state.influence >= 70 && state.streak >= 3) return "全場追看";
+      if (state.influence >= 48) return "開始爆紅";
+      if (state.streak >= 2) return "手感升溫";
+      if (state.maxDrawdown > 0.16) return "壓力測試";
+      return "冷靜開局";
+    }
+
+    function updateTicker() {
+      for (const [key, value] of Object.entries(state.lastReturns)) {
+        document.querySelectorAll(`[data-ticker="${key}"]`).forEach((element) => {
+          element.textContent = percent(value);
+          element.style.color = element.textContent.startsWith("+") ? "#9df0d0" : "#ffaaa4";
+        });
+      }
+    }
+
+    function startTimer() {
+      clearInterval(timerId);
+      state.started = true;
+      els.tradeButtonText.textContent = "確認下一手";
+      timerId = setInterval(() => {
+        if (state.ended) {
+          clearInterval(timerId);
+          return;
+        }
+        state.timeLeft -= 1;
+        els.timer.textContent = `${Math.max(0, state.timeLeft)}s`;
+        if (state.timeLeft <= 0) finishGame();
+      }, 1000);
+    }
+
+    function finishGame() {
+      state.ended = true;
+      clearInterval(timerId);
+      if (chartRaf) {
+        cancelAnimationFrame(chartRaf);
+        chartRaf = null;
+      }
+      els.tradeButton.disabled = true;
+      updateStats();
+      const score = finalScore();
+      const rank = rankForScore(score);
+      els.rankTitle.textContent = rank.title;
+      els.rankCopy.textContent = rank.copy;
+      els.medalScore.textContent = score.toString();
+      els.medalScore.classList.toggle("unlocked", score === 100);
+      els.resultDebrief.textContent = resultDebrief(score);
+      els.restartText.textContent = score === 100 ? "再玩一次" : "再衝100分";
+      updateTotalPnl();
+      updatePrizeStatus(score);
+      updateClaimPanel(score);
+      els.resultScreen.classList.add("show");
+      playResultSound(score);
+      els.resultScreen.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      scheduleRegisterPrompt(score);
+    }
+
+    function updateTotalPnl() {
+      const totalPnl = state.equity - 100000;
+      const profit = totalPnl >= 0;
+      ["profit", "loss"].forEach((name) => els.totalPnlCard.classList.remove(name));
+      els.totalPnlCard.classList.add(profit ? "profit" : "loss");
+      els.totalPnlMoney.textContent = signedMoney(totalPnl);
+      els.totalPnlCopy.textContent = profit
+        ? `最終資金 ${money(state.equity)}，你今次總共賺了 ${money(totalPnl)}。`
+        : `最終資金 ${money(state.equity)}，你今次總共輸了 ${money(Math.abs(totalPnl))}。`;
+    }
+
+    function finalScore() {
+      const profitScore = Math.max(0, Math.min(45, ((state.equity - 90000) / 25000) * 45));
+      const influenceScore = Math.max(0, Math.min(35, state.influence * 0.48));
+      const survivalScore = Math.max(0, Math.min(20, state.survival * 0.2));
+      return Math.round(profitScore + influenceScore + survivalScore);
+    }
+
+    function rankForScore(score) {
+      if (score === 100) {
+        return {
+          title: "滿分匯金王",
+          copy: "你完成滿分生還挑戰，市場判斷、風險控制同影響力全部到位，3 個月《經濟一週》免費訂閱獎賞已解鎖。"
+        };
+      }
+      if (score >= 86) {
+        return {
+          title: "神級匯金生還者",
+          copy: "你將市場判斷、風險控制同鏡頭感放在同一節奏，已經有挑戰真正賽場的味道。"
+        };
+      }
+      if (score >= 70) {
+        return {
+          title: "市場造浪者",
+          copy: "你能夠在波動中保持節奏，交易成績同表達力都有上升空間。"
+        };
+      }
+      if (score >= 52) {
+        return {
+          title: "冷靜操盤手",
+          copy: "你未必每手都搶眼，但能守住風險。下一步是把觀點講得更有個人風格。"
+        };
+      }
+      return {
+        title: "潛力新秀",
+        copy: "你已經踏出第一步。真正的投資競技會有更大波動，也更需要紀律同清晰表達。"
+      };
+    }
+
+    function updatePrizeStatus(score) {
+      const unlocked = score === 100;
+      els.prizeStatus.classList.toggle("unlocked", unlocked);
+      els.prizeStatus.innerHTML = unlocked
+        ? "<strong>獎賞解鎖：</strong>你已達 100 分，可獲 3 個月免費訂閱《經濟一週》。"
+        : `<strong>滿分獎賞：</strong>距離 3 個月免費訂閱《經濟一週》尚差 ${100 - score} 分。`;
+    }
+
+    function updateClaimPanel(score) {
+      if (score !== 100) {
+        els.claimPanel.classList.remove("show");
+        state.claim = null;
+        return;
+      }
+
+      const completedAt = new Date();
+      const wins = state.history.filter((trade) => trade.pnl > 0).length;
+      const route = state.history
+        .slice()
+        .reverse()
+        .map((trade) => `${trade.asset}-${trade.direction}-${Math.round(trade.pnl)}`)
+        .join("|");
+      const proofSeed = `${score}|${Math.round(state.equity)}|${Math.round(state.influence)}|${wins}|${route}|${completedAt.toISOString()}`;
+      const proofCode = `GENI-${formatProofDate(completedAt)}-${hashText(proofSeed)}`;
+
+      state.claim = {
+        proofCode,
+        completedAt,
+        score,
+        wins,
+        equity: Math.round(state.equity),
+        influence: Math.round(state.influence),
+        drawdown: Math.round(state.maxDrawdown * 100),
+        survival: Math.round(state.survival),
+        route
+      };
+
+      els.proofCode.textContent = proofCode;
+      els.claimTime.textContent = completedAt.toLocaleString("zh-HK", { hour12: false });
+      els.claimScore.textContent = `${score}分 / ${wins}手命中`;
+      els.claimPanel.classList.add("show");
+    }
+
+    function formatProofDate(date) {
+      const pad = (value) => String(value).padStart(2, "0");
+      return `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}${pad(date.getHours())}${pad(date.getMinutes())}`;
+    }
+
+    function hashText(text) {
+      let hash = 2166136261;
+      for (let i = 0; i < text.length; i++) {
+        hash ^= text.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      return (hash >>> 0).toString(36).toUpperCase().padStart(7, "0").slice(0, 7);
+    }
+
+    function claimDetailsText() {
+      if (!state.claim) return "";
+      const name = els.claimName.value.trim() || "未填";
+      const contact = els.claimContact.value.trim() || "未填";
+      const social = els.claimSocial.value.trim() || "未填";
+      return [
+        "GEN-i 匯金生還者 60秒挑戰 - 100分領獎資料",
+        `證明編號：${state.claim.proofCode}`,
+        `完成時間：${els.claimTime.textContent}`,
+        `分數：${state.claim.score}`,
+        `稱號：${els.rankTitle.textContent}`,
+        `命中：${state.claim.wins}/${events.length}`,
+        `資金：HK$${state.claim.equity.toLocaleString("zh-HK")}`,
+        `影響力：${state.claim.influence}`,
+        `最大回撤：${state.claim.drawdown}%`,
+        `生還率：${state.claim.survival}%`,
+        `姓名 / 暱稱：${name}`,
+        `電郵 / 電話：${contact}`,
+        `IG / 社交帳號：${social}`,
+        `交易路線：${state.claim.route}`,
+        `活動頁：${officialUrl}`,
+        "玩家應同時保留滿分結果截圖；獎品資格以主辦方最終核實為準，所有爭議以主辦決定為準。"
+      ].join("\n");
+    }
+
+    function showRegisterNudge() {
+      if (state.registerNudgeDismissed || !state.ended) return;
+      els.registerNudge.classList.add("show");
+    }
+
+    function hideRegisterNudge(permanent = false) {
+      if (permanent && state) state.registerNudgeDismissed = true;
+      els.registerNudge.classList.remove("show");
+    }
+
+    function showRegisterPrompt(score) {
+      hideRegisterNudge();
+      const perfect = score === 100;
+      els.registerDialogTitle.textContent = perfect ? "滿分了，報名前先保留證明" : "睇完成績，下一步報名正式比賽";
+      els.registerDialogCopy.textContent = perfect
+        ? "你已解鎖 3 個月《經濟一週》免費訂閱獎賞。先截圖保留成績，再開啟官方報名頁完成正式參賽。"
+        : "你已完成 60 秒投資熱身，亦看到自己的總盈虧。正式 GEN-i Challenge 2026 才是真正展示外匯及黃金投資判斷的舞台。";
+      els.registerDialog.classList.add("show");
+    }
+
+    function scheduleRegisterPrompt(score) {
+      window.clearTimeout(registerPromptTimer);
+      window.clearTimeout(registerNudgeTimer);
+      registerNudgeTimer = window.setTimeout(() => {
+        showRegisterNudge();
+      }, 2600);
+      registerPromptTimer = window.setTimeout(() => {
+        showRegisterPrompt(score);
+      }, 5600);
+    }
+
+    function hideRegisterPrompt() {
+      els.registerDialog.classList.remove("show");
+    }
+
+    async function copyClaimDetails() {
+      const text = claimDetailsText();
+      if (!text) {
+        showToast("只有100分才可產生領獎資料");
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("已複製領獎資料");
+        playUiSound();
+      } catch (error) {
+        showToast("未能自動複製，請下載證明");
+      }
+    }
+
+    function downloadClaimDetails() {
+      const text = claimDetailsText();
+      if (!text) {
+        showToast("只有100分才可下載證明");
+        return;
+      }
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `${state.claim.proofCode}.txt`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      showToast("已下載領獎證明");
+      playUiSound();
+    }
+
+    function resultDebrief(score) {
+      const wins = state.history.filter((trade) => trade.pnl > 0).length;
+      const drawdown = Math.round(state.maxDrawdown * 100);
+      if (score === 100) {
+        return `完美生還：${wins}/${events.length} 手命中，最大回撤 ${drawdown}%，資金同影響力同步爆燈。`;
+      }
+      if (wins >= 5 && drawdown <= 5) {
+        return `${wins}/${events.length} 手命中，最大回撤 ${drawdown}%。你已經好接近滿分，下一次可以在高確信局更果斷加倉。`;
+      }
+      if (drawdown > 8) {
+        return `${wins}/${events.length} 手命中，最大回撤 ${drawdown}%。要衝 100 分，先守住生還率，再追求連勝。`;
+      }
+      return `${wins}/${events.length} 手命中，最大回撤 ${drawdown}%。留意市場線索與資產方向的關係，連勝會令影響力升得更快。`;
+    }
+
+    async function copyResult() {
+      const score = finalScore();
+      const prizeText = score === 100 ? "已解鎖3個月免費訂閱《經濟一週》獎賞！" : "挑戰100分可解鎖3個月免費訂閱《經濟一週》。";
+      const text = `我剛完成 GEN-i 匯金生還者 60秒挑戰，分數 ${score}，稱號「${els.rankTitle.textContent}」。${prizeText} 你都來試下：${officialUrl}`;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("已複製成績");
+        playUiSound();
+      } catch (error) {
+        showToast("未能自動複製，請手動分享");
+      }
+    }
+
+    function showToast(message) {
+      els.toast.textContent = message;
+      els.toast.classList.add("show");
+      window.setTimeout(() => els.toast.classList.remove("show"), 1800);
+    }
+
+    function drawChart() {
+      if (chartRaf) {
+        cancelAnimationFrame(chartRaf);
+        chartRaf = null;
+      }
+      renderChartFrame();
+      if (!state.ended) chartRaf = requestAnimationFrame(chartLoop);
+    }
+
+    function chartLoop() {
+      chartRaf = null;
+      renderChartFrame();
+      if (!state.ended) chartRaf = requestAnimationFrame(chartLoop);
+    }
+
+    function renderChartFrame() {
+      const width = canvas.width;
+      const height = canvas.height;
+      const event = events[Math.min(state.round, events.length - 1)];
+      const assetMove = event.impacts[state.selectedAsset] || 0;
+      const directionColor = state.direction === "buy" ? "#2ba879" : "#c83e35";
+      const lineColor = assetMove >= 0 ? "#d7a944" : directionColor;
+      const points = [];
+      const padding = 32;
+      const steps = 52;
+      chartFrame += 1;
+
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = "#0f100f";
+      ctx.fillRect(0, 0, width, height);
+
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.06)";
+      ctx.lineWidth = 1;
+      for (let x = padding; x < width - padding; x += 64) {
+        ctx.beginPath();
+        ctx.moveTo(x, padding);
+        ctx.lineTo(x, height - padding);
+        ctx.stroke();
+      }
+      for (let y = padding; y < height - padding; y += 46) {
+        ctx.beginPath();
+        ctx.moveTo(padding, y);
+        ctx.lineTo(width - padding, y);
+        ctx.stroke();
+      }
+
+      for (let i = 0; i <= steps; i++) {
+        const progress = i / steps;
+        const wave = Math.sin(progress * 12 + chartFrame * 0.025) * 16;
+        const jag = Math.sin(progress * 33 + state.round * 1.7) * 7;
+        const trend = assetMove * progress * -54;
+        const x = padding + progress * (width - padding * 2);
+        const y = height * 0.55 + wave + jag + trend;
+        points.push({ x, y });
+      }
+
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = lineColor;
+      ctx.beginPath();
+      points.forEach((point, index) => {
+        if (index === 0) ctx.moveTo(point.x, point.y);
+        else ctx.lineTo(point.x, point.y);
+      });
+      ctx.stroke();
+
+      const last = points[points.length - 1];
+      ctx.fillStyle = lineColor;
+      ctx.beginPath();
+      ctx.arc(last.x, last.y, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      for (let i = 0; i < 26; i++) {
+        const barHeight = 18 + Math.abs(Math.sin(i + state.round)) * 48;
+        const x = padding + i * ((width - padding * 2) / 26);
+        ctx.fillStyle = i % 3 === 0 ? "rgba(215, 169, 68, 0.22)" : "rgba(54, 164, 160, 0.18)";
+        ctx.fillRect(x, height - padding - barHeight, 12, barHeight);
+      }
+
+      ctx.fillStyle = "rgba(247, 241, 223, 0.76)";
+      ctx.font = "700 14px system-ui, sans-serif";
+      ctx.fillText(state.direction === "buy" ? "BUY BIAS" : "SELL BIAS", padding, height - 12);
+
+    }
+
+    init();
+  </script>
+</body>
+</html>
