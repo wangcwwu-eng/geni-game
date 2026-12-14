@@ -20,6 +20,7 @@
     footer{border-top:1px solid var(--line);padding:14px 0 20px;color:var(--muted);font-size:.9rem}.sheet,[hidden]{display:none!important}svg.symbols{position:absolute;width:0;height:0;overflow:hidden}
     @media(max-width:780px){.board{grid-template-columns:1fr;gap:24px}.wrap{width:calc(100% - 32px)}.intro{padding:24px 0 21px}.intro h1{font-size:1.85rem}.board{padding-block:24px}}
     @media(max-width:420px){.logos{gap:9px}.gen{width:65px}.tiger{width:87px}.ed{width:14px}.mastlink{font-size:.82rem;gap:4px}.mast{min-height:55px}.intro h1{font-size:1.65rem}.actions{gap:8px}.btn{padding-inline:11px}.prize{grid-template-columns:44px 1fr 48px}.prize img{width:48px;height:48px}}
+    #mc{scroll-margin-top:18px}.mc-lead{margin:0 0 12px;color:var(--muted);max-width:65ch}#mc summary{min-height:34px;padding:3px 0}#mc details[open] summary{color:var(--green)}#mc details p{font-size:1.05rem;line-height:1.7;color:var(--ink)}
     @page{size:A4 portrait;margin:16mm}
     @media print{body{color:#111;font:11pt/1.45 system-ui,"PingFang HK","Microsoft JhengHei",sans-serif}.screen,.skip{display:none!important}.sheet{display:block!important}.sheet h1{font-size:22pt;margin:2mm 0}.sheet .over{font-size:11pt;font-weight:700}.sheet p{margin:2mm 0}.sheet table{border-collapse:collapse;table-layout:fixed;width:100%;margin:5mm 0}.sheet th,.sheet td{text-align:left;border:1px solid #858e86;padding:2mm}.sheet tr{break-inside:avoid}.sheet tbody tr{height:15mm}.sheet th{background:#eee;font-size:10pt}.sheet col:nth-child(1){width:9%}.sheet col:nth-child(2){width:46%}.sheet col:nth-child(3){width:16%}.sheet col:nth-child(4){width:29%}.sheet .notes{padding-top:3mm;border-top:1px solid #929991}}
   </style>
@@ -107,7 +108,7 @@ SOFTWARE.
             <li><span class="n" aria-hidden="true">02</span><div><h3>開門：設上限，開放取號</h3><p>私人畫面登入，確認已開獎 0 / 8。預計多過 50 人就先調高「號碼上限」並儲存。開放取號，從控制台開啟入口海報放喺門口。</p></div></li>
             <li><span class="n" aria-hidden="true">03</span><div><h3>賓客掃碼，截圖留票</h3><p>唔使預先報名。每人用自己電話取號，保留三位號碼同八位核對碼。換機再掃，用同一電話就搵得返原票。</p></div></li>
             <li><span class="n" aria-hidden="true">04</span><div><h3>最後召集，然後截止</h3><p>確認至少 8 位正式賓客已取號，先撳「截止取號」。如果唔夠人，第一輪未開始前可重新開放。</p></div></li>
-            <li><span class="n" aria-hidden="true">05</span><div><h3>投影抽獎，逐輪對碼派獎</h3><p>喺投影電腦已登入嘅控制台，同一個分頁撳「投影抽獎」。每輪撳一次，等號碼停定先讀出三位數。用私人手機對號碼、核對碼同本輪結果。</p></div></li>
+            <li><span class="n" aria-hidden="true">05</span><div><h3>先介紹獎品，再啟動轉輪</h3><p>由已登入嘅分頁去「投影抽獎」，撳「介紹本輪獎品」。用手機睇<a href="#mc">八輪口播稿</a>，講完先撳「啟動轉輪」。三位數停定先報號，私下對碼派獎。</p></div></li>
             <li><span class="n" aria-hidden="true">06</span><div><h3>收場交接</h3><p>確認已開獎 8 / 8，喺「取號紀錄」下載紀錄，同紙本派獎表對數。私下交主辦跟進未領獎品，最後喺所有裝置登出。</p></div></li>
           </ol>
         </section>
@@ -119,6 +120,11 @@ SOFTWARE.
           <noscript><p class="footnote">用瀏覽器「列印」可印出八輪派獎表。</p></noscript>
         </section>
       </div>
+      <section class="wrap help" id="mc" aria-labelledby="mc-title">
+        <p class="eyebrow section">主持人講稿</p><h2 id="mc-title">八輪口播稿</h2>
+        <p class="mc-lead">每輪揀一段照讀，或者停低請一兩位賓客答。介紹畫面唔會自動開獎；等你想揭曉先撳「啟動轉輪」。</p>
+        <details name="mc-round"><summary>第 01 輪 · 聖誕驚喜獎 · 第 1 份｜KODAK Charmera</summary><p>大家睇下盒上面個「1987」，入面裝住嘅唔係菲林，而係一部可以掛喺鎖匙上嘅數碼相機。今晚第一位得獎者會拎走一盒，拆開先知道係邊款。</p><p>如果要影今晚第一張相，你會影同枱朋友，定係影台上嘅我？畀大家指一指。好，睇吓第一盒落邊個手！</p></details><details name="mc-round"><summary>第 02 輪 · 聖誕驚喜獎 · 第 2 份｜KODAK Charmera</summary><p>頭先嗰盒有主人喇，枱面仲有第二盒 KODAK Charmera。都係呢個彩色 1987 系列，每盒價值二百六十八蚊。望到包裝，都仲估唔到入面係邊款。</p><p>想即場拆盒嘅舉一舉手；會包返好留到聖誕先拆嘅呢？兩邊都有人。下一個有得揀嘅，就係呢個號碼！</p></details><details name="mc-round"><summary>第 03 輪 · 聖誕驚喜獎 · 第 3 份｜KODAK Charmera</summary><p>留意大屏幕，包裝已經由彩色嘅「1987」換成星空底嘅「2000」。呢盒係 KODAK Charmera Millennium KC，同樣係一部鎖匙扣數碼相機，今輪送出一盒。</p><p>想像今晚要出一本相簿：揀大合照做封面，定係影朋友拆禮物嗰一刻？揀好就望返個轉輪，睇吓邊位做攝影師。</p></details><details name="mc-round"><summary>第 04 輪 · 聖誕驚喜獎 · 第 4 份｜KODAK Charmera</summary><p>四份聖誕驚喜獎，嚟到最後一盒。今次仍然係 Millennium KC 盲盒，價值二百六十八蚊。部相機可以跟身帶住，唔使下次聚會先記得攞出嚟。</p><p>你哋枱邊個次次食飯都話「等我影咗先」？指畀我睇！睇吓最後呢盒，會唔會真係去到佢手上。</p></details><details name="mc-round"><summary>第 05 輪 · 三獎 · 第 1 份｜GTA VI</summary><p>由影相轉去打機。望下封面嗰架車，今輪係第一份 GTA VI，遊戲價值五百六十八蚊，仲有三百蚊交易現金券，同一位得獎者兩樣都有。</p><p>玩 GTA 鍾意跟任務嘅舉左手，鍾意自己揸車周圍兜嘅舉右手。兩邊都準備好未？望住你嘅三位數。</p></details><details name="mc-round"><summary>第 06 輪 · 三獎 · 第 2 份｜GTA VI</summary><p>第二份 GTA VI，亦係今晚最後一份遊戲獎。今輪同樣連三百蚊交易現金券，唔係要你喺遊戲同禮券之間二揀一。</p><p>假設而家拎到車匙，要喺呢一枱揀一個人坐副駕，你會揀邊個？畀你同佢對一對眼。好，到我哋開出第二個三獎號碼。</p></details><details name="mc-round"><summary>第 07 輪 · 二獎｜Marshall Emberton II</summary><p>留意相入面黑色網面中間嗰行金色 Marshall 字。今晚只得一份 Emberton II，係 Black &amp; Brass 配色，價值一千四百九十九蚊，仲會連五百蚊交易現金券一齊送出。</p><p>當呢部喇叭而家交到你手，你會播邊首歌叫成枱人一齊唱？我想聽一個歌名。好，下一位可以揀歌嘅係……</p></details><details name="mc-round"><summary>第 08 輪 · 頭獎｜iPad A16 128GB</summary><p>先望一望 iPad 旁邊嗰四款公仔：雞蛋仔、菠蘿包、多士同燒賣。大家最想要邊款？頭獎嗰位唔使揀，四款 Tygo 全部帶走。仲有螢幕上呢部價值三千五百九十九蚊嘅 iPad A16 128GB，同八百蚊交易現金券。</p><p>大家拎返自己個三位號碼。今次慢慢嚟，等最後一位停定我先讀。準備好未？同我一齊數：三、二、一！</p></details>
+      </section>
       <section class="wrap help" aria-labelledby="help-title">
         <h2 id="help-title">現場遇到問題</h2>
         <details><summary>聽唔到音樂，或者想單獨試頭獎</summary><p>喺投影嗰部機撳「開啟音樂」或「恢復音樂」，核對 HDMI 同喇叭輸出。正式抽獎前，可以<a href="https://geni-tiger-christmas-2026.geni-edigest-events-hk.workers.dev/demo?rehearsal=grand" rel="noreferrer">單獨綵排頭獎</a>。</p></details>
@@ -126,7 +132,7 @@ SOFTWARE.
         <details><summary>冇人認領、核對碼唔啱，或者有爭議</summary><p>唔好當場補抽。叫賓客用原電話找回票，仍未能核對就記低輪次、三位號碼同「待跟進」，交主辦決定。唔好公開核對碼。</p></details>
       </section>
     </main>
-    <footer><div class="wrap">GEN-i NEXT VOICES LIVE! · 主持交接　｜　禮品包確認版</div></footer>
+    <footer><div class="wrap">GEN-i NEXT VOICES LIVE! · 主持交接　｜　2026.12.14 獎品介紹版</div></footer>
   </div>
   <section class="sheet" aria-label="列印派獎表">
     <p class="over">GEN-i NEXT VOICES LIVE! · CHRISTMAS PARTY</p><h1>聖誕幸運大抽獎｜派獎記錄</h1>
